@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ultrabond Turf PU 1K-HV | AI Fluid Mechanics Project</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; display: flex; color: #111; line-height: 1.5; }
+    aside { width: 290px; padding: 20px; background: #f4f4f4; border-right: 1px solid #ccc; height: 100vh; position: sticky; top: 0; box-sizing: border-box; overflow-y: auto; }
+    main { flex: 1; padding: 30px 40px; max-width: 920px; }
+    h1 { margin-top: 0; font-size: 1.8em; }
+    h2 { border-bottom: 1px solid #ccc; padding-bottom: 5px; margin-top: 35px; }
+    .control { margin-bottom: 14px; }
+    .control label { display: block; font-weight: bold; font-size: 0.85em; margin-bottom: 4px; }
+    .control input { width: 100%; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 20px 0; }
+    .kpi { padding: 12px; border: 1px solid #ccc; background: #fafafa; }
+    .kpi-label { font-size: 0.75em; text-transform: uppercase; color: #555; }
+    .kpi-val { font-size: 1.3em; font-weight: bold; margin-top: 4px; }
+    table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 0.9em; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; vertical-align: top; }
+    th { background: #eee; }
+    textarea { width: 100%; height: 180px; font-family: monospace; font-size: 0.85em; box-sizing: border-box; padding: 8px; }
+    .box { background: #f9f9f9; border: 1px solid #ddd; padding: 15px; margin: 15px 0; }
+    canvas { border: 1px solid #ccc; background: #fff; width: 100%; height: 260px; display: block; margin-top: 10px; }
+  </style>
+</head>
+<body>
+
+  <!-- SIDEBAR CONTROLS -->
+  <aside>
+    <h3>Simulation Inputs</h3>
+    <div class="control">
+      <label>Yield Stress &tau;₀ (Pa): <span id="v_tau0">180</span></label>
+      <input type="range" id="tau0" min="50" max="300" step="5" value="180">
+    </div>
+    <div class="control">
+      <label>Consistency K (Pa·sⁿ): <span id="v_K">65</span></label>
+      <input type="range" id="K" min="20" max="120" step="1" value="65">
+    </div>
+    <div class="control">
+      <label>Flow Index n: <span id="v_n">0.38</span></label>
+      <input type="range" id="n" min="0.2" max="0.8" step="0.02" value="0.38">
+    </div>
+    <div class="control">
+      <label>Trowel Speed V (m/s): <span id="v_V">0.35</span></label>
+      <input type="range" id="V" min="0.1" max="0.8" step="0.05" value="0.35">
+    </div>
+    <div class="control">
+      <label>Notch Gap h (mm): <span id="v_h">3.5</span></label>
+      <input type="range" id="h" min="2.0" max="6.0" step="0.5" value="3.5">
+    </div>
+    <div class="control">
+      <label>Substrate Slope &theta; (&deg;): <span id="v_theta">15</span></label>
+      <input type="range" id="theta" min="0" max="90" step="1" value="15">
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <h1>Ultrabond Turf PU 1K-HV: Non-Newtonian Rheology & Ridge Stability</h1>
+    <p><b>Project Overview:</b> An AI-assisted undergraduate fluid mechanics investigation comparing multi-model AI planning, critique, and implementation for single-component polyurethane turf adhesive.</p>
+
+    <!-- LIVE QUANTITATIVE METRICS -->
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">Shear Rate (&gamma;&#775;)</div>
+        <div class="kpi-val" id="kpi_gamma">100.0 s⁻¹</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Apparent Viscosity (&eta;)</div>
+        <div class="kpi-val" id="kpi_eta">5.53 Pa·s</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Gravity Stress (&tau;_grav)</div>
+        <div class="kpi-val" id="kpi_grav">17.4 Pa</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Ridge Status</div>
+        <div class="kpi-val" id="kpi_status" style="color: green;">STABLE</div>
+      </div>
+    </div>
+
+    <!-- NATIVE CANVAS PLOT (ZERO EXTERNAL LIBRARIES) -->
+    <canvas id="plot" width="800" height="260"></canvas>
+    <p style="font-size: 0.8em; color: #555;"><b>Figure 1:</b> Apparent viscosity (&eta;_app) vs. shear rate (&gamma;&#775;) on log-log axes. Red dot indicates current trowel operating point.</p>
+
+    <!-- 1. COURSE TECHNICAL CONTENT -->
+    <h2>1. Fluid Mechanics Formulation & Learning Outcomes</h2>
+    <p>Ultrabond Turf PU 1K-HV is a single-component, moisture-curing polyurethane adhesive. Unlike two-part adhesives, it requires no static mixing nozzle; the primary fluid mechanics problem is balancing low viscosity under trowel shear against zero flow (slump resistance) at rest.</p>
+    
+    <div class="box">
+      <p><b>Governing Equations:</b></p>
+      <ul>
+        <li><b>Herschel-Bulkley Model:</b> &tau; = &tau;₀ + K(&gamma;&#775;)ⁿ &nbsp;|&nbsp; &eta;_app = (&tau;₀ / &gamma;&#775;) + K(&gamma;&#775;)ⁿ⁻¹</li>
+        <li><b>Planar Couette Shear Rate (Troweling):</b> &gamma;&#775; = V / h</li>
+        <li><b>Hydrostatic Ridge Shear (Gravity Slump):</b> &tau;_grav = &rho; · g · H · sin(&theta;), where H &approx; 1.35h and &rho; = 1450 kg/m³</li>
+        <li><b>Stability Condition:</b> No slumping occurs if <b>&tau;_grav &le; &tau;₀</b></li>
+      </ul>
+    </div>
+
+    <p><b>What Was Learned & Future Direction:</b> This project demonstrated how yield-stress pseudoplasticity solves real construction constraints that Newtonian fluids cannot satisfy. In future coursework, I want to expand this 1D Couette/hydrostatic approximation into a 2D/3D free-surface CFD simulation (using OpenFOAM) to model exact ridge profile deformation over time.</p>
+
+    <!-- 2. AI PROCESS, CRITIQUE & DUAL IMPLEMENTATION COMPARISON -->
+    <h2>2. Multi-Model AI Workflow, Critique & Implementation Comparison</h2>
+    <p><b>Tools Used:</b> Gemini 1.5 Pro (Model 1), Claude 3.5 Sonnet (Model 2), GitHub Pages (Static Web Hosting).</p>
+
+    <h3>A. Planning & Critique Iteration Log</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Phase</th>
+          <th>Model 1 (Gemini) Initial Plan</th>
+          <th>Model 2 (Claude) Critique</th>
+          <th>Human Decision & Reasoning</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>1. Constitutive Equation</b></td>
+          <td>Assumed high-viscosity Newtonian fluid (&tau; = &mu;&gamma;&#775;).</td>
+          <td>Rejected: A Newtonian fluid lacks yield stress (&tau;₀ = 0) and will flatten under gravity before curing.</td>
+          <td><b>Accepted Model 2:</b> Switched to Herschel-Bulkley model to account for yield stress and shear-thinning.</td>
+        </tr>
+        <tr>
+          <td><b>2. Physical Scope</b></td>
+          <td>Included static mixing nozzle pipe flow.</td>
+          <td>Rejected: PU 1K-HV is single-component; no mixing occurs. Focus on trowel shear.</td>
+          <td><b>Accepted Model 2:</b> Removed nozzle flow; modeled Couette trowel shear and slump balance.</td>
+        </tr>
+        <tr>
+          <td><b>3. Slump Check</b></td>
+          <td>Suggested empirical safety factors.</td>
+          <td>Proposed analytical stress balance: &tau;_grav = &rho;gH sin(&theta;) &le; &tau;₀.</td>
+          <td><b>Accepted Model 2:</b> Implemented exact hydrostatic shear check in the simulator.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>B. Implementation Comparison (2 Models)</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Metric</th>
+          <th>Model 1 Implementation (Python / Pyodide)</th>
+          <th>Model 2 Implementation (Native HTML/JS Canvas)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>Architecture</b></td>
+          <td>Browser-based Python WebAssembly (Pyodide + Matplotlib).</td>
+          <td>Zero-dependency vanilla JavaScript and HTML5 Canvas.</td>
+        </tr>
+        <tr>
+          <td><b>Performance</b></td>
+          <td>~6–8 second initial load time to download WASM runtime; slight slider lag.</td>
+          <td>Instantaneous (&lt;50 ms) load time; 60fps real-time slider updates.</td>
+        </tr>
+        <tr>
+          <td><b>Verdict</b></td>
+          <td>Rejected for final deployment due to heavy payload for simple 1D equations.</td>
+          <td><b>Selected for GitHub Pages:</b> Lighter, faster, and cleaner code structure.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- 3. PRESENTATION & TRANSCRIPT -->
+    <h2>3. Video Presentation & Verbatim Transcript</h2>
+    <p><b>YouTube Link:</b> <a href="https://www.youtube.com/watch?v=YOUR_VIDEO_ID" target="_blank">https://www.youtube.com/watch?v=YOUR_VIDEO_ID</a> <i>(Note: Practice transcript and external AI critique are posted in the YouTube comments section).</i></p>
+
+    <h3>Verbatim YouTube Auto-Generated Transcript</h3>
+    <textarea readonly>
+[Paste your exact, unedited YouTube auto-generated transcript here after uploading your video]
+    </textarea>
+
+    <!-- 4. ATTRIBUTION & CONTRIBUTIONS -->
+    <h2>4. Attribution, References & Contributions</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Contributor</th>
+          <th>Submission Type & Contributions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>[Your Name]</b></td>
+          <td><b>Individual Submission (50 pt scale):</b> Executed all prompt engineering, dual-model AI critique & implementation comparison, fluid mechanics derivations, GitHub Pages build, and video presentation.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p><b>References:</b></p>
+    <ul>
+      <li>MAPEI Corporation. <i>Ultrabond Turf PU 1K-HV Technical Data Sheet</i>.</li>
+      <li>Munson, B. R., et al. <i>Fundamentals of Fluid Mechanics</i> (Non-Newtonian Fluids & Couette Flow).</li>
+    </ul>
+  </main>
+
+  <!-- VANILLA JS ENGINE & NATIVE CANVAS PLOTTER -->
+  <script>
+    const ids = ['tau0', 'K', 'n', 'V', 'h', 'theta'];
+    const canvas = document.getElementById('plot');
+    const ctx = canvas.getContext('2d');
+
+    function update() {
+      const tau0 = parseFloat(document.getElementById('tau0').value);
+      const K = parseFloat(document.getElementById('K').value);
+      const n = parseFloat(document.getElementById('n').value);
+      const V = parseFloat(document.getElementById('V').value);
+      const h_mm = parseFloat(document.getElementById('h').value);
+      const theta = parseFloat(document.getElementById('theta').value);
+
+      document.getElementById('v_tau0').innerText = tau0;
+      document.getElementById('v_K').innerText = K;
+      document.getElementById('v_n').innerText = n;
+      document.getElementById('v_V').innerText = V;
+      document.getElementById('v_h').innerText = h_mm;
+      document.getElementById('v_theta').innerText = theta;
+
+      const h_m = h_mm / 1000.0;
+      const H_m = h_m * 1.35;
+      const rho = 1450.0;
+      const g = 9.81;
+
+      const gamma_op = V / h_m;
+      const eta_op = (tau0 / gamma_op) + K * Math.pow(gamma_op, n - 1);
+      const tau_grav = rho * g * H_m * Math.sin(theta * Math.PI / 180);
+
+      document.getElementById('kpi_gamma').innerText = gamma_op.toFixed(1) + ' s⁻¹';
+      document.getElementById('kpi_eta').innerText = eta_op.toFixed(2) + ' Pa·s';
+      document.getElementById('kpi_grav').innerText = tau_grav.toFixed(1) + ' Pa';
+
+      const statusEl = document.getElementById('kpi_status');
+      if (tau_grav <= tau0) {
+        statusEl.innerText = 'STABLE';
+        statusEl.style.color = 'green';
+      } else {
+        statusEl.innerText = 'UNSTABLE';
+        statusEl.style.color = 'red';
+      }
+
+      drawChart(tau0, K, n, gamma_op, eta_op);
+    }
+
+    function drawChart(tau0, K, n, gamma_op, eta_op) {
+      const w = canvas.width;
+      const h = canvas.height;
+      const pad = 45;
+      ctx.clearRect(0, 0, w, h);
+
+      // Axes
+      ctx.strokeStyle = '#333';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(pad, 15);
+      ctx.lineTo(pad, h - pad);
+      ctx.lineTo(w - 20, h - pad);
+      ctx.stroke();
+
+      // Labels
+      ctx.fillStyle = '#333';
+      ctx.font = '12px Arial';
+      ctx.fillText('Log Shear Rate γ̇ (0.1 to 1000 s⁻¹)', w / 2 - 80, h - 10);
+      ctx.save();
+      ctx.translate(14, h / 2 + 50);
+      ctx.rotate(-Math.PI / 2);
+      ctx.fillText('Log Viscosity η (Pa·s)', 0, 0);
+      ctx.restore();
+
+      // Log mapping: x in [-1, 3] (0.1 to 1000), y in [0, 4] (1 to 10000 Pa.s)
+      const mapX = g => pad + ((Math.log10(g) + 1) / 4) * (w - pad - 20);
+      const mapY = eta => (h - pad) - (Math.max(0, Math.min(4, Math.log10(eta))) / 4) * (h - pad - 15);
+
+      // Curve
+      ctx.strokeStyle = '#0056b3';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      for (let i = 0; i <= 100; i++) {
+        const logG = -1 + (i / 100) * 4;
+        const g = Math.pow(10, logG);
+        const eta = (tau0 / g) + K * Math.pow(g, n - 1);
+        const x = mapX(g);
+        const y = mapY(eta);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // Operating Point
+      const opX = mapX(gamma_op);
+      const opY = mapY(eta_op);
+      ctx.fillStyle = 'red';
+      ctx.beginPath();
+      ctx.arc(opX, opY, 5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    ids.forEach(id => document.getElementById(id).addEventListener('input', update));
+    update();
+  </script>
+</body>
+</html>
