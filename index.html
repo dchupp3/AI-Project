@@ -11,12 +11,11 @@
     h2 { border-bottom: 1px solid #ccc; padding-bottom: 5px; margin-top: 28px; font-size: 1.3em; }
     h3 { margin-top: 20px; font-size: 1.1em; color: #0056b3; }
 
-    /* Hero Product Photo Banner at Very Top */
-    .hero-visual { border: 1px solid #ccc; background: #fafafa; padding: 15px 20px; margin-bottom: 18px; display: grid; grid-template-columns: 220px 1fr; gap: 22px; align-items: center; }
-    .hero-img-box { background: #fff; border: 1px solid #ddd; padding: 10px; text-align: center; }
-    .hero-img-box img { max-width: 100%; max-height: 190px; object-fit: contain; display: block; margin: 0 auto; }
-    .hero-caption h3 { margin: 0 0 6px 0; font-size: 1.1em; color: #111; }
-    .hero-caption p { margin: 0 0 8px 0; font-size: 0.9em; color: #333; }
+    /* Hero Visual Diagram Banner at Very Top */
+    .hero-visual { border: 1px solid #ccc; background: #fafafa; padding: 15px; margin-bottom: 18px; display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px; align-items: center; }
+    .hero-visual svg { width: 100%; height: auto; display: block; border: 1px solid #ddd; background: #fff; }
+    .hero-caption h3 { margin: 0 0 6px 0; font-size: 1.05em; color: #111; }
+    .hero-caption p { margin: 0 0 8px 0; font-size: 0.88em; color: #333; }
     .hero-badge { display: inline-block; background: #0056b3; color: #fff; font-size: 0.75em; font-weight: bold; padding: 3px 8px; text-transform: uppercase; margin-bottom: 6px; }
     
     /* Cheat Sheet Box at Top */
@@ -52,7 +51,7 @@
     th { background: #eee; }
     .box { background: #f9f9f9; border: 1px solid #ddd; padding: 15px; margin: 15px 0; }
     .worked-example { background: #f4f8ff; border: 1px solid #bcd0ee; padding: 15px; margin: 15px 0; font-size: 0.95em; }
-    textarea { width: 100%; height: 180px; font-family: monospace; font-size: 0.85em; box-sizing: border-box; padding: 8px; }
+    textarea { width: 100%; height: 260px; font-family: monospace; font-size: 0.85em; box-sizing: border-box; padding: 10px; line-height: 1.45; }
     canvas { border: 1px solid #ccc; background: #fff; width: 100%; height: 320px; display: block; cursor: crosshair; }
 
     /* Code Comparison Grid */
@@ -75,20 +74,67 @@
   <h1>Ultrabond Turf PU 1K-HV: Non-Newtonian Rheology &amp; Ridge Stability</h1>
   <p><b>Project Overview:</b> An AI-assisted undergraduate fluid mechanics investigation comparing multi-model AI planning, critique, and code implementation for single-component polyurethane turf adhesive.</p>
 
-  <!-- REAL PRODUCT IMAGE AT THE VERY TOP -->
+  <!-- VISUAL DIAGRAM OF THE MATERIAL & APPLICATION AT THE VERY TOP -->
   <div class="hero-visual">
-    <div class="hero-img-box">
-      <img src="https://turfusa.com/wp-content/uploads/2023/08/MAPEI-Ultrabond-Turf-PU-1K-HV-29oz.jpg" 
-           alt="MAPEI Ultrabond Turf PU 1K-HV Adhesive"
-           onerror="this.onerror=null; this.src='https://www.allpurposebond.com/cdn/shop/products/PU1KHV.jpg';">
-      <div style="font-size: 0.72em; color: #666; margin-top: 6px;">MAPEI Ultrabond Turf PU 1K-HV (858 mL / 29 oz)</div>
-    </div>
+    <svg viewBox="0 0 540 210" xmlns="http://www.w3.org/2000/svg">
+      <rect width="540" height="210" fill="#ffffff"/>
+      
+      <!-- Sub-base / Turf Seam Tape -->
+      <rect x="20" y="165" width="500" height="22" fill="#d9e2ec" stroke="#486581" stroke-width="1.5"/>
+      <text x="270" y="180" font-family="Arial" font-size="11" font-weight="bold" fill="#102a43" text-anchor="middle">TURF SEAM TAPE SUBSTRATE (No-Slip Boundary: u = 0)</text>
+
+      <!-- Left Side: Static Ridges Formed After Trowel Passes (Regime B) -->
+      <path d="M 35 165 L 55 118 L 75 165 Z" fill="#2b6cb0" stroke="#1a365d" stroke-width="1.5"/>
+      <path d="M 85 165 L 105 118 L 125 165 Z" fill="#2b6cb0" stroke="#1a365d" stroke-width="1.5"/>
+      <path d="M 135 165 L 155 118 L 175 165 Z" fill="#2b6cb0" stroke="#1a365d" stroke-width="1.5"/>
+      
+      <!-- Synthetic Turf Grass Blades Resting Above Left Ridges -->
+      <rect x="30" y="88" width="155" height="10" fill="#2f855a" stroke="#22543d" stroke-width="1"/>
+      <path d="M 40 88 L 35 65 M 55 88 L 58 62 M 70 88 L 66 64 M 85 88 L 88 60 M 100 88 L 96 63 M 115 88 L 118 61 M 130 88 L 126 65 M 145 88 L 148 62 M 160 88 L 156 64 M 175 88 L 178 61" stroke="#2f855a" stroke-width="2.5" stroke-linecap="round"/>
+      <text x="105" y="52" font-family="Arial" font-size="10" font-weight="bold" fill="#22543d" text-anchor="middle">Synthetic Turf Backing</text>
+
+      <!-- Ridge Height & Yield Stress Annotation -->
+      <line x1="185" y1="118" x2="185" y2="165" stroke="#c53030" stroke-width="1.5"/>
+      <line x1="180" y1="118" x2="190" y2="118" stroke="#c53030" stroke-width="1.5"/>
+      <line x1="180" y1="165" x2="190" y2="165" stroke="#c53030" stroke-width="1.5"/>
+      <text x="195" y="138" font-family="Arial" font-size="10" font-weight="bold" fill="#c53030">H &approx; 4.7 mm</text>
+      <text x="195" y="151" font-family="Arial" font-size="9.5" fill="#333">Static: &tau;_grav &le; &tau;₀</text>
+      <text x="195" y="162" font-family="Arial" font-size="9.5" fill="#2f855a" font-weight="bold">(Zero Slump)</text>
+
+      <!-- Right Side: Moving Notched Trowel & Couette Shear Layer (Regime A) -->
+      <rect x="285" y="132" width="195" height="33" fill="#63b3ed" fill-opacity="0.6" stroke="#2b6cb0" stroke-width="1"/>
+      
+      <!-- Linear Couette Velocity Profile Arrows -->
+      <line x1="330" y1="165" x2="330" y2="132" stroke="#1a365d" stroke-width="1" stroke-dasharray="2,2"/>
+      <line x1="330" y1="156" x2="342" y2="156" stroke="#c53030" stroke-width="1.5"/>
+      <line x1="330" y1="148" x2="355" y2="148" stroke="#c53030" stroke-width="1.5"/>
+      <line x1="330" y1="140" x2="368" y2="140" stroke="#c53030" stroke-width="1.5"/>
+      <text x="374" y="144" font-family="Arial" font-size="9.5" font-weight="bold" fill="#c53030">u(y) = V(y/h)</text>
+      <text x="374" y="156" font-family="Arial" font-size="9" fill="#1a365d">Laminar (Re &approx; 0.32)</text>
+
+      <!-- Steel Notched Trowel Blade -->
+      <path d="M 285 75 L 470 75 L 470 132 L 455 132 L 455 120 L 442 120 L 442 132 L 429 132 L 429 120 L 416 120 L 416 132 L 285 132 Z" fill="#a0aec0" stroke="#2d3748" stroke-width="1.5"/>
+      <!-- Trowel Handle -->
+      <rect x="335" y="42" width="85" height="16" rx="4" fill="#2b6cb0" stroke="#1a365d" stroke-width="1.5"/>
+      <path d="M 377 58 L 377 75" stroke="#2d3748" stroke-width="4"/>
+
+      <!-- Trowel Velocity Vector V -->
+      <line x1="310" y1="26" x2="435" y2="26" stroke="#c53030" stroke-width="2.5"/>
+      <polygon points="435,21 447,26 435,31" fill="#c53030"/>
+      <text x="375" y="18" font-family="Arial" font-size="11" font-weight="bold" fill="#c53030" text-anchor="middle">Trowel Speed V = 0.35 m/s (&gamma;&#775; = V/h)</text>
+
+      <!-- Notch Gap Annotation -->
+      <line x1="488" y1="132" x2="488" y2="165" stroke="#1a365d" stroke-width="1.5"/>
+      <text x="494" y="152" font-family="Arial" font-size="10" font-weight="bold" fill="#1a365d">h = 3.5 mm</text>
+    </svg>
 
     <div class="hero-caption">
-      <span class="hero-badge">Product Analyzed</span>
-      <h3>MAPEI Ultrabond Turf PU 1K-HV</h3>
-      <p><b>What It Is:</b> A single-component, moisture-curing, high-viscosity polyurethane paste used to bond synthetic turf seams and athletic field inlays without chemical mixing.</p>
-      <p><b>Why It Is a Fluid Mechanics Problem:</b> Installers spread it with a notched trowel (requiring low viscosity under high shear) and then lay turf over the combed adhesive ridges (requiring a high yield stress &tau;₀ = 180 Pa so the ridges do not slump flat under gravity before curing).</p>
+      <span class="hero-badge">Physical System Diagram</span>
+      <h3>Single-Component Polyurethane Turf Seam Adhesive</h3>
+      <p><b>Ultrabond Turf PU 1K-HV</b> is a high-viscosity, moisture-curing polyurethane paste used to bond outdoor synthetic turf seams without mixing.</p>
+      <p><b>Two-Stage Fluid Mechanics:</b><br>
+      1. <b>Right (Dynamic Spreading):</b> Under notched-trowel shear (&gamma;&#775; = V/h), it shear-thins by &gt;99% in smooth laminar Couette flow.<br>
+      2. <b>Left (Static Retention):</b> Once combed into ridges (H), its yield stress (&tau;₀ = 180 Pa) prevents gravity slumping before curing.</p>
     </div>
   </div>
 
@@ -121,7 +167,7 @@
     <div class="nav-tab" onclick="openTab(event, 'tab-video')">5. Video, Transcript &amp; Attribution</div>
   </div>
 
-  <!-- TAB 1: MEAT & POTATOES FLUID MECHANICS THEORY -->
+  <!-- TAB 1: FLUID MECHANICS THEORY -->
   <div id="tab-theory" class="tab-pane active">
     <h2>1. Physical Problem &amp; Rheological Paradox</h2>
     <p><b>Ultrabond Turf PU 1K-HV</b> is a single-component, moisture-curing, high-viscosity polyurethane adhesive used to bond synthetic turf backings to seam tape. Because it is a one-part system (unlike 2K epoxies or polyurethanes), there is no dual-cartridge static mixing nozzle or chemical stoichiometry to model. Instead, the core fluid mechanics challenge is a dual-regime boundary condition problem:</p>
@@ -371,11 +417,25 @@ def compute_rheology(tau0, K, n, V, h, theta_deg):
   <!-- TAB 5: VIDEO, TRANSCRIPT & ATTRIBUTION -->
   <div id="tab-video" class="tab-pane">
     <h2>Video Presentation &amp; Verbatim Transcript</h2>
-    <p><b>YouTube Link:</b> <a href="https://www.youtube.com/watch?v=YOUR_VIDEO_ID" target="_blank">https://www.youtube.com/watch?v=YOUR_VIDEO_ID</a> <i>(Practice transcript and external AI critique are posted in the YouTube comments section).</i></p>
+    <p><b>YouTube Link:</b> <a href="https://youtu.be/DYo04EjDvkk" target="_blank">https://youtu.be/DYo04EjDvkk</a> <i>(Practice transcript and external AI critique are posted in the YouTube comments section).</i></p>
+
+    <div style="margin: 15px 0;">
+      <iframe width="560" height="315" src="https://www.youtube.com/embed/DYo04EjDvkk" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border: 1px solid #ccc; max-width: 100%;"></iframe>
+    </div>
 
     <h3>Verbatim YouTube Auto-Generated Transcript</h3>
     <textarea readonly>
-[Paste your exact, unedited YouTube auto-generated transcript here after uploading your video]
+Okay. So, we're going to talk about an Ultra Bond turf adhesive, which glues turf seams together. Uh, it's a highly viscous um curing paste that's used to like glue the seams together without it like getting mixed up with anything. Um, once you put it down on the ground underneath the turf, um, it'll combine underneath the ridges of the turf and then you'll usually just roll something over it. And then once that happens, the yield stress stays the same. and it prevents the gravity or anybody walking on it from forcing the turf to slide off or um cause a bubble at any part of the seam. Um yeah, like I said, it's uh single component, highly viscous adhesive. Um it is a one part system, so there's nothing like there's no chemicals that go inside. It's all stored on the inside already. And so when you put the triel in, uh, you'll pull it out and you can you can cut some of the tip off to make it come out a little bit thicker. Um, so yeah, it'll sit in like this tall long bottle and your angle of distribution is super important for laminer flow. Um otherwise it's you could have a lot of issues with it with like seams coming up and getting like bubbly or it not sitting right on the actual uh ground. Um so maintaining laminer flow is super important but once you let it down and once you lay it flat completely flat and it's soaked up into all the seams it it sealed stress will stay the same. So you shouldn't really have that issue. And that's just an example. So here you can actually see what happens when you change certain things. So when you change the yield stress, you see you just get a little bit of a steeper slope where the shear rate decreases somewhat slower. And as it's higher, you get a more steep slope on the shear on the shear rate. Um the consistency will raise your viscosity a little bit. Not super much, like not a whole lot. And then your flow index will also um change the velocity or viscosity. I mean, sorry. Um and then when you're actually applying it, let's go ahead and reset it. So when you apply it um if you change the speed of the trough you can determine how fast or slow your or how big or small your shear rate is which is how fast it's coming out. Uh you can change the gap which will also change the shear rate and the viscosity but it's more so changing the shear rate than the viscosity as you can see. And the slope of which you disperse it. it doesn't really affect it as much. Um, you just have to make sure you get it underneath the turf.
+
+Uh, AI critique, I used Gemini and Claude um, and compared the two. They were honestly pretty similar. Um, there weren't really many big differences. Uh, Claude focused a little bit more on the tri shear. Um,
+
+but yeah, it it wasn't anything too much different. And then I also used uh JavaScript versus Python, but I used it in Gemini and just had it compare the two. And yeah, you can see that there JavaScript was a little bit quicker. Um, and Python had a slight lag to it. uh probably just because of how long the code was. Uh I you I typically like to use JavaScript more than Python anyways.
+
+Uh so yeah, you have to it must flow easily under a TR um yet remain rigid under gravity without getting stuck on any of the slopes. um it can fail because the velocity or viscosity um it can't satisfy both. Uh if you have a low viscosity it'll cause the ridge to collapse whereas a high viscosity prevents it from spreading. Um so you want to make sure your viscosity is somewhat right in the middle which it looks like on this graph it's mostly okay. Um and so yeah, you have our hersel bulk bulky equoli our hersel equation. Um and then yeah, like I said, laminer flow is super important. You have to really watch the speed um and make sure you you're not messing with the viscosity cuz like I said, if it's highly viscous, you're not going to get it to spread and then you're just going to have a whole issue with the field. And if it's too low, um you'll run into another issue as well. So after you're finished with the trough, um your shear rate will drop down to zero and your adhesive ridge will be subjected to gravity.
+
+Um, and then couple major flaws with the claude critique was that um, the fluids collapse under gravity, which is not true. Um, it's a single component, so there's no mixing. Um, under gravity it'll be fine. You just have to make sure you know what your viscosity is and that you're within your acceptable range. Uh it's just some coding. Um my final takeaway from this is that we were connecting non-Newtonian equations um laminer Reynolds number and hydrostatics into a real engineering um problem. Um
+
+and this project uh demonstrated how yield stress and laminer flow can um solve constraints that Newtonian fluids don't really satisfy. Um, in the future I would probably expand this into a 2D/3D model um that goes more in depth on the ridges. Um, yeah, that's about it.
     </textarea>
 
     <h2>What Was Learned &amp; Future Work</h2>
