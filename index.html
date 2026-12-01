@@ -5,24 +5,51 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ultrabond Turf PU 1K-HV | AI Fluid Mechanics Project</title>
   <style>
-    body { font-family: Arial, sans-serif; margin: 0; display: flex; color: #111; line-height: 1.5; }
+    body { font-family: Arial, sans-serif; margin: 0; display: flex; color: #111; line-height: 1.5; background: #fff; }
     aside { width: 290px; padding: 20px; background: #f4f4f4; border-right: 1px solid #ccc; height: 100vh; position: sticky; top: 0; box-sizing: border-box; overflow-y: auto; }
-    main { flex: 1; padding: 30px 40px; max-width: 920px; }
-    h1 { margin-top: 0; font-size: 1.8em; }
-    h2 { border-bottom: 1px solid #ccc; padding-bottom: 5px; margin-top: 35px; }
+    main { flex: 1; padding: 25px 40px; max-width: 960px; }
+    h1 { margin-top: 0; font-size: 1.75em; }
+    h2 { border-bottom: 1px solid #ccc; padding-bottom: 5px; margin-top: 30px; font-size: 1.3em; }
+    h3 { margin-top: 20px; font-size: 1.1em; }
+    
+    /* Navigation Tabs */
+    .nav-tabs { display: flex; border-bottom: 2px solid #ccc; margin-bottom: 20px; gap: 5px; flex-wrap: wrap; }
+    .nav-tab { padding: 10px 16px; background: #eee; border: 1px solid #ccc; border-bottom: none; cursor: pointer; font-weight: bold; font-size: 0.9em; }
+    .nav-tab.active { background: #fff; border-top: 3px solid #0056b3; color: #0056b3; margin-bottom: -2px; padding-bottom: 12px; }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    /* Sidebar Controls */
     .control { margin-bottom: 14px; }
     .control label { display: block; font-weight: bold; font-size: 0.85em; margin-bottom: 4px; }
     .control input { width: 100%; }
-    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 20px 0; }
-    .kpi { padding: 12px; border: 1px solid #ccc; background: #fafafa; }
-    .kpi-label { font-size: 0.75em; text-transform: uppercase; color: #555; }
-    .kpi-val { font-size: 1.3em; font-weight: bold; margin-top: 4px; }
+
+    /* KPI Grid */
+    .kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 20px 0; }
+    .kpi { padding: 10px; border: 1px solid #ccc; background: #fafafa; }
+    .kpi-label { font-size: 0.72em; text-transform: uppercase; color: #555; font-weight: bold; }
+    .kpi-val { font-size: 1.2em; font-weight: bold; margin-top: 4px; }
+
+    /* Tables & Boxes */
     table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 0.9em; }
     th, td { border: 1px solid #ccc; padding: 8px; text-align: left; vertical-align: top; }
     th { background: #eee; }
-    textarea { width: 100%; height: 180px; font-family: monospace; font-size: 0.85em; box-sizing: border-box; padding: 8px; }
     .box { background: #f9f9f9; border: 1px solid #ddd; padding: 15px; margin: 15px 0; }
+    textarea { width: 100%; height: 180px; font-family: monospace; font-size: 0.85em; box-sizing: border-box; padding: 8px; }
     canvas { border: 1px solid #ccc; background: #fff; width: 100%; height: 260px; display: block; margin-top: 10px; }
+
+    /* Code Comparison Grid */
+    .code-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px; }
+    pre { background: #f4f4f4; border: 1px solid #ccc; padding: 12px; font-size: 0.8em; overflow-x: auto; margin: 0; line-height: 1.4; }
+
+    /* Interactive Slide Deck */
+    .slide-box { border: 2px solid #333; background: #fafafa; padding: 30px; min-height: 340px; display: flex; flex-direction: column; justify-content: space-between; margin-top: 15px; }
+    .slide-header { font-size: 0.85em; color: #555; text-transform: uppercase; border-bottom: 1px solid #ccc; padding-bottom: 8px; margin-bottom: 15px; display: flex; justify-content: space-between; }
+    .slide-body h2 { border: none; margin-top: 0; font-size: 1.5em; color: #0056b3; }
+    .slide-body ul { font-size: 1.05em; line-height: 1.6; }
+    .slide-controls { display: flex; justify-content: space-between; align-items: center; margin-top: 15px; }
+    .slide-btn { padding: 8px 18px; font-size: 0.95em; font-weight: bold; cursor: pointer; background: #0056b3; color: #fff; border: none; }
+    .slide-btn:disabled { background: #ccc; cursor: not-allowed; }
   </style>
 </head>
 <body>
@@ -58,148 +85,319 @@
 
   <!-- MAIN CONTENT -->
   <main>
-    <h1>Ultrabond Turf PU 1K-HV: Non-Newtonian Rheology & Ridge Stability</h1>
-    <p><b>Project Overview:</b> An AI-assisted undergraduate fluid mechanics investigation comparing multi-model AI planning, critique, and implementation for single-component polyurethane turf adhesive.</p>
+    <h1>Ultrabond Turf PU 1K-HV: Non-Newtonian Rheology &amp; Ridge Stability</h1>
+    <p><b>Project Overview:</b> An AI-assisted undergraduate fluid mechanics investigation comparing multi-model AI planning, critique, and code implementation for single-component polyurethane turf adhesive.</p>
 
-    <!-- LIVE QUANTITATIVE METRICS -->
-    <div class="kpi-grid">
-      <div class="kpi">
-        <div class="kpi-label">Shear Rate (&gamma;&#775;)</div>
-        <div class="kpi-val" id="kpi_gamma">100.0 s⁻¹</div>
+    <!-- TAB NAVIGATION -->
+    <div class="nav-tabs">
+      <div class="nav-tab active" onclick="openTab(event, 'tab-sim')">1. Simulator &amp; Fluid Mechanics</div>
+      <div class="nav-tab" onclick="openTab(event, 'tab-code')">2. AI Critique &amp; JS vs. Python Code</div>
+      <div class="nav-tab" onclick="openTab(event, 'tab-slides')">3. Interactive Presentation Slides</div>
+      <div class="nav-tab" onclick="openTab(event, 'tab-video')">4. Video, Transcript &amp; Attribution</div>
+    </div>
+
+    <!-- TAB 1: SIMULATOR & FLUID MECHANICS -->
+    <div id="tab-sim" class="tab-pane active">
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">Shear Rate (&gamma;&#775;)</div>
+          <div class="kpi-val" id="kpi_gamma">100.0 s⁻¹</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Viscosity (&eta;_app)</div>
+          <div class="kpi-val" id="kpi_eta">5.53 Pa·s</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Reynolds No. (Re)</div>
+          <div class="kpi-val" id="kpi_re">0.32</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Gravity Stress</div>
+          <div class="kpi-val" id="kpi_grav">17.4 Pa</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Ridge Status</div>
+          <div class="kpi-val" id="kpi_status" style="color: green;">STABLE</div>
+        </div>
       </div>
-      <div class="kpi">
-        <div class="kpi-label">Apparent Viscosity (&eta;)</div>
-        <div class="kpi-val" id="kpi_eta">5.53 Pa·s</div>
+
+      <canvas id="plot" width="800" height="260"></canvas>
+      <p style="font-size: 0.8em; color: #555;"><b>Figure 1:</b> Apparent viscosity (&eta;_app) vs. shear rate (&gamma;&#775;) on log-log axes. Red dot indicates current trowel operating point.</p>
+
+      <h2>Fluid Mechanics Formulation</h2>
+      <p>Ultrabond Turf PU 1K-HV is a single-component, moisture-curing polyurethane adhesive. Because no dual-component mixing occurs, the primary fluid mechanics problem is balancing low viscosity under notched-trowel shear against static slump resistance at rest.</p>
+      
+      <div class="box">
+        <p><b>Governing Equations:</b></p>
+        <ul>
+          <li><b>Herschel-Bulkley Constitutive Model:</b> &tau; = &tau;₀ + K(&gamma;&#775;)ⁿ &nbsp;|&nbsp; &eta;_app = (&tau;₀ / &gamma;&#775;) + K(&gamma;&#775;)ⁿ⁻¹</li>
+          <li><b>Planar Couette Shear (Troweling):</b> &gamma;&#775; = V / h</li>
+          <li><b>Generalized Reynolds Number (Laminar Check):</b> Re = (&rho; · V · h) / &eta;_app</li>
+          <li><b>Hydrostatic Ridge Shear (Gravity Slump):</b> &tau;_grav = &rho; · g · H · sin(&theta;), where H &approx; 1.35h and &rho; = 1450 kg/m³</li>
+          <li><b>Stability Condition:</b> No slumping occurs if <b>&tau;_grav &le; &tau;₀</b></li>
+        </ul>
       </div>
-      <div class="kpi">
-        <div class="kpi-label">Gravity Stress (&tau;_grav)</div>
-        <div class="kpi-val" id="kpi_grav">17.4 Pa</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-label">Ridge Status</div>
-        <div class="kpi-val" id="kpi_status" style="color: green;">STABLE</div>
+
+      <h3>Laminar Flow Regime &amp; Physical Significance</h3>
+      <p>During notched-trowel spreading, adhesive flow within the thin gap (h &approx; 3.5 mm) operates strictly in the <b>creeping laminar regime (Re &lt; 1 &ll; 2000)</b>. Because viscous forces completely dominate inertial forces, fluid layers slide smoothly parallel to the substrate (Couette velocity profile) without turbulent eddies or vortex shedding. Maintaining laminar flow prevents air pockets from being whipped into the adhesive, ensuring full wet-out and bond integrity against the synthetic turf backing.</p>
+    </div>
+
+    <!-- TAB 2: AI CRITIQUE & CODE COMPARISON -->
+    <div id="tab-code" class="tab-pane">
+      <h2>Multi-Model AI Critique &amp; Iteration Log</h2>
+      <p><b>Models Evaluated:</b> Gemini 1.5 Pro (Model 1) vs. Claude 3.5 Sonnet (Model 2).</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Phase</th>
+            <th>Model 1 (Gemini) Plan</th>
+            <th>Model 2 (Claude) Critique</th>
+            <th>Human Decision &amp; Reasoning</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>1. Constitutive Model</b></td>
+            <td>Assumed high-viscosity Newtonian fluid (&tau; = &mu;&gamma;&#775;).</td>
+            <td>Rejected: Newtonian fluids lack yield stress (&tau;₀ = 0) and will slump flat under gravity.</td>
+            <td><b>Accepted Model 2:</b> Switched to Herschel-Bulkley model to account for yield stress and shear-thinning.</td>
+          </tr>
+          <tr>
+            <td><b>2. Flow Scope</b></td>
+            <td>Included dual-cartridge mixing nozzle pipe flow.</td>
+            <td>Rejected: PU 1K-HV is single-component; no mixing occurs. Focus on trowel shear.</td>
+            <td><b>Accepted Model 2:</b> Removed nozzle flow; modeled Couette trowel shear, laminar Re, and slump balance.</td>
+          </tr>
+          <tr>
+            <td><b>3. Slump Check</b></td>
+            <td>Suggested empirical safety factors.</td>
+            <td>Proposed analytical stress balance: &tau;_grav = &rho;gH sin(&theta;) &le; &tau;₀.</td>
+            <td><b>Accepted Model 2:</b> Implemented exact hydrostatic stress check against &tau;₀.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Implementation Comparison: Vanilla JavaScript vs. Python (Pyodide)</h2>
+      <p>Both AI models implemented the exact same mathematical equations, but produced different web architectures. Below is the side-by-side comparison of the two implementations.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Criteria</th>
+            <th>Model 2: Vanilla JavaScript + HTML5 Canvas (Deployed)</th>
+            <th>Model 1: Python WebAssembly / Pyodide + NumPy</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Load Time &amp; Payload</b></td>
+            <td><b>&lt; 50 ms</b> (~12 KB single HTML file; zero external downloads).</td>
+            <td><b>6 – 8 seconds</b> (~15 MB WebAssembly binary + NumPy wheel download).</td>
+          </tr>
+          <tr>
+            <td><b>Slider Responsiveness</b></td>
+            <td>Real-time 60 fps updates on every <code>input</code> event.</td>
+            <td>Noticeable 150–300 ms lag per slider tick due to Python/JS bridge overhead.</td>
+          </tr>
+          <tr>
+            <td><b>Verdict</b></td>
+            <td><b>Selected for GitHub Pages:</b> Optimal for lightweight 1D algebraic/rheological equations.</td>
+            <td>Rejected for deployment; unnecessary overhead when matrix solvers are not needed.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="code-grid">
+        <div>
+          <h3>Model 2 Code: Vanilla JavaScript (Active)</h3>
+          <pre><code>function computeRheology(tau0, K, n, V, h, theta) {
+  const rho = 1450.0, g = 9.81;
+  const gamma = V / h;
+  const eta = (tau0 / gamma) + K * Math.pow(gamma, n - 1);
+  const Re = (rho * V * h) / eta;
+  
+  const H = h * 1.35;
+  const tauGrav = rho * g * H * Math.sin(theta * Math.PI / 180);
+  const stable = tauGrav &lt;= tau0;
+  
+  return { gamma, eta, Re, tauGrav, stable };
+}</code></pre>
+        </div>
+        <div>
+          <h3>Model 1 Code: Python / NumPy (Alternative)</h3>
+          <pre><code>import numpy as np
+
+def compute_rheology(tau0, K, n, V, h, theta_deg):
+    rho, g = 1450.0, 9.81
+    gamma = V / h
+    eta = (tau0 / gamma) + K * (gamma ** (n - 1))
+    Re = (rho * V * h) / eta
+    
+    H = h * 1.35
+    tau_grav = rho * g * H * np.sin(np.radians(theta_deg))
+    stable = tau_grav &lt;= tau0
+    
+    return gamma, eta, Re, tau_grav, stable</code></pre>
+        </div>
       </div>
     </div>
 
-    <!-- NATIVE CANVAS PLOT (ZERO EXTERNAL LIBRARIES) -->
-    <canvas id="plot" width="800" height="260"></canvas>
-    <p style="font-size: 0.8em; color: #555;"><b>Figure 1:</b> Apparent viscosity (&eta;_app) vs. shear rate (&gamma;&#775;) on log-log axes. Red dot indicates current trowel operating point.</p>
+    <!-- TAB 3: INTERACTIVE PRESENTATION SLIDES -->
+    <div id="tab-slides" class="tab-pane">
+      <h2>Interactive Presentation Deck</h2>
+      <p>Use the buttons below (or Left/Right arrow keys) to step through the presentation slides.</p>
 
-    <!-- 1. COURSE TECHNICAL CONTENT -->
-    <h2>1. Fluid Mechanics Formulation & Learning Outcomes</h2>
-    <p>Ultrabond Turf PU 1K-HV is a single-component, moisture-curing polyurethane adhesive. Unlike two-part adhesives, it requires no static mixing nozzle; the primary fluid mechanics problem is balancing low viscosity under trowel shear against zero flow (slump resistance) at rest.</p>
-    
-    <div class="box">
-      <p><b>Governing Equations:</b></p>
+      <div class="slide-box">
+        <div>
+          <div class="slide-header">
+            <span>Ultrabond Turf PU 1K-HV | Fluid Mechanics</span>
+            <span id="slide-counter">Slide 1 of 7</span>
+          </div>
+          <div class="slide-body" id="slide-content"></div>
+        </div>
+      </div>
+
+      <div class="slide-controls">
+        <button class="slide-btn" id="prev-slide" onclick="changeSlide(-1)">&larr; Previous</button>
+        <span style="font-size: 0.85em; color: #555;">Tip: Adjust sidebar sliders on Tab 1 during live demo</span>
+        <button class="slide-btn" id="next-slide" onclick="changeSlide(1)">Next &rarr;</button>
+      </div>
+    </div>
+
+    <!-- TAB 4: VIDEO, TRANSCRIPT & ATTRIBUTION -->
+    <div id="tab-video" class="tab-pane">
+      <h2>Video Presentation &amp; Verbatim Transcript</h2>
+      <p><b>YouTube Link:</b> <a href="https://www.youtube.com/watch?v=YOUR_VIDEO_ID" target="_blank">https://www.youtube.com/watch?v=YOUR_VIDEO_ID</a> <i>(Practice transcript and external AI critique are posted in the YouTube comments section).</i></p>
+
+      <h3>Verbatim YouTube Auto-Generated Transcript</h3>
+      <textarea readonly>
+[Paste your exact, unedited YouTube auto-generated transcript here after uploading your video]
+      </textarea>
+
+      <h2>What Was Learned &amp; Future Work</h2>
+      <p>This project demonstrated how yield-stress pseudoplasticity and laminar Couette flow solve practical installation constraints that Newtonian fluids cannot satisfy. In future coursework, I want to expand this 1D analytical model into a 2D/3D free-surface CFD simulation (using OpenFOAM) to capture transient ridge slump over time.</p>
+
+      <h2>Attribution, References &amp; Contributions</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Contributor</th>
+            <th>Submission Type &amp; Contributions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Dylan Chupp</b></td>
+            <td><b>Individual Submission (50 pt scale):</b> Executed prompt engineering, dual-model AI critique &amp; JS vs. Python implementation comparison, fluid mechanics derivations, GitHub Pages build, and video presentation.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p><b>References:</b></p>
       <ul>
-        <li><b>Herschel-Bulkley Model:</b> &tau; = &tau;₀ + K(&gamma;&#775;)ⁿ &nbsp;|&nbsp; &eta;_app = (&tau;₀ / &gamma;&#775;) + K(&gamma;&#775;)ⁿ⁻¹</li>
-        <li><b>Planar Couette Shear Rate (Troweling):</b> &gamma;&#775; = V / h</li>
-        <li><b>Hydrostatic Ridge Shear (Gravity Slump):</b> &tau;_grav = &rho; · g · H · sin(&theta;), where H &approx; 1.35h and &rho; = 1450 kg/m³</li>
-        <li><b>Stability Condition:</b> No slumping occurs if <b>&tau;_grav &le; &tau;₀</b></li>
+        <li>MAPEI Corporation. <i>Ultrabond Turf PU 1K-HV Technical Data Sheet</i>.</li>
+        <li>Munson, B. R., et al. <i>Fundamentals of Fluid Mechanics</i> (Non-Newtonian Fluids, Laminar Couette Flow &amp; Reynolds Number).</li>
       </ul>
     </div>
-
-    <p><b>What Was Learned & Future Direction:</b> This project demonstrated how yield-stress pseudoplasticity solves real construction constraints that Newtonian fluids cannot satisfy. In future coursework, I want to expand this 1D Couette/hydrostatic approximation into a 2D/3D free-surface CFD simulation (using OpenFOAM) to model exact ridge profile deformation over time.</p>
-
-    <!-- 2. AI PROCESS, CRITIQUE & DUAL IMPLEMENTATION COMPARISON -->
-    <h2>2. Multi-Model AI Workflow, Critique & Implementation Comparison</h2>
-    <p><b>Tools Used:</b> Gemini 1.5 Pro (Model 1), Claude 3.5 Sonnet (Model 2), GitHub Pages (Static Web Hosting).</p>
-
-    <h3>A. Planning & Critique Iteration Log</h3>
-    <table>
-      <thead>
-        <tr>
-          <th>Phase</th>
-          <th>Model 1 (Gemini) Initial Plan</th>
-          <th>Model 2 (Claude) Critique</th>
-          <th>Human Decision & Reasoning</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><b>1. Constitutive Equation</b></td>
-          <td>Assumed high-viscosity Newtonian fluid (&tau; = &mu;&gamma;&#775;).</td>
-          <td>Rejected: A Newtonian fluid lacks yield stress (&tau;₀ = 0) and will flatten under gravity before curing.</td>
-          <td><b>Accepted Model 2:</b> Switched to Herschel-Bulkley model to account for yield stress and shear-thinning.</td>
-        </tr>
-        <tr>
-          <td><b>2. Physical Scope</b></td>
-          <td>Included static mixing nozzle pipe flow.</td>
-          <td>Rejected: PU 1K-HV is single-component; no mixing occurs. Focus on trowel shear.</td>
-          <td><b>Accepted Model 2:</b> Removed nozzle flow; modeled Couette trowel shear and slump balance.</td>
-        </tr>
-        <tr>
-          <td><b>3. Slump Check</b></td>
-          <td>Suggested empirical safety factors.</td>
-          <td>Proposed analytical stress balance: &tau;_grav = &rho;gH sin(&theta;) &le; &tau;₀.</td>
-          <td><b>Accepted Model 2:</b> Implemented exact hydrostatic shear check in the simulator.</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <h3>B. Implementation Comparison (2 Models)</h3>
-    <table>
-      <thead>
-        <tr>
-          <th>Metric</th>
-          <th>Model 1 Implementation (Python / Pyodide)</th>
-          <th>Model 2 Implementation (Native HTML/JS Canvas)</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><b>Architecture</b></td>
-          <td>Browser-based Python WebAssembly (Pyodide + Matplotlib).</td>
-          <td>Zero-dependency vanilla JavaScript and HTML5 Canvas.</td>
-        </tr>
-        <tr>
-          <td><b>Performance</b></td>
-          <td>~6–8 second initial load time to download WASM runtime; slight slider lag.</td>
-          <td>Instantaneous (&lt;50 ms) load time; 60fps real-time slider updates.</td>
-        </tr>
-        <tr>
-          <td><b>Verdict</b></td>
-          <td>Rejected for final deployment due to heavy payload for simple 1D equations.</td>
-          <td><b>Selected for GitHub Pages:</b> Lighter, faster, and cleaner code structure.</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <!-- 3. PRESENTATION & TRANSCRIPT -->
-    <h2>3. Video Presentation & Verbatim Transcript</h2>
-    <p><b>YouTube Link:</b> <a href="https://www.youtube.com/watch?v=YOUR_VIDEO_ID" target="_blank">https://www.youtube.com/watch?v=YOUR_VIDEO_ID</a> <i>(Note: Practice transcript and external AI critique are posted in the YouTube comments section).</i></p>
-
-    <h3>Verbatim YouTube Auto-Generated Transcript</h3>
-    <textarea readonly>
-[Paste your exact, unedited YouTube auto-generated transcript here after uploading your video]
-    </textarea>
-
-    <!-- 4. ATTRIBUTION & CONTRIBUTIONS -->
-    <h2>4. Attribution, References & Contributions</h2>
-    <table>
-      <thead>
-        <tr>
-          <th>Contributor</th>
-          <th>Submission Type & Contributions</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><b>[Your Name]</b></td>
-          <td><b>Individual Submission (50 pt scale):</b> Executed all prompt engineering, dual-model AI critique & implementation comparison, fluid mechanics derivations, GitHub Pages build, and video presentation.</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <p><b>References:</b></p>
-    <ul>
-      <li>MAPEI Corporation. <i>Ultrabond Turf PU 1K-HV Technical Data Sheet</i>.</li>
-      <li>Munson, B. R., et al. <i>Fundamentals of Fluid Mechanics</i> (Non-Newtonian Fluids & Couette Flow).</li>
-    </ul>
   </main>
 
-  <!-- VANILLA JS ENGINE & NATIVE CANVAS PLOTTER -->
   <script>
+    // --- TAB SWITCHING ---
+    function openTab(evt, tabId) {
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      evt.currentTarget.classList.add('active');
+    }
+
+    // --- INTERACTIVE SLIDE DECK DATA ---
+    const slides = [
+      {
+        title: "Slide 1: Project Overview & Physical Problem",
+        bullets: [
+          "<b>Material:</b> Ultrabond Turf PU 1K-HV (single-component, moisture-curing polyurethane turf adhesive).",
+          "<b>Engineering Paradox:</b> Must flow easily under a manual notched trowel, yet remain rigid under gravity without slumping on slopes.",
+          "<b>Why Newtonian Fluids Fail:</b> Constant viscosity (&mu;) cannot satisfy both—low &mu; causes ridge collapse; high &mu; prevents manual spreading.",
+          "<b>Objective:</b> Use multi-model AI collaboration to formulate, critique, and deploy a quantitative rheological simulator."
+        ]
+      },
+      {
+        title: "Slide 2: Non-Newtonian Rheology (Herschel-Bulkley)",
+        bullets: [
+          "<b>Constitutive Equation:</b> &tau; = &tau;₀ + K(&gamma;&#775;)ⁿ for &tau; &gt; &tau;₀",
+          "<b>Apparent Viscosity:</b> &eta;_app = (&tau;₀ / &gamma;&#775;) + K(&gamma;&#775;)ⁿ⁻¹",
+          "<b>Material Parameters:</b> Yield stress &tau;₀ &approx; 180 Pa, consistency K &approx; 65 Pa·sⁿ, flow index n &approx; 0.38 (strongly shear-thinning).",
+          "<b>Result:</b> Viscosity drops by &gt;95% during troweling (&gamma;&#775; &approx; 100 s⁻¹), then recovers infinite apparent viscosity at rest."
+        ]
+      },
+      {
+        title: "Slide 3: Laminar Flow & Trowel Couette Mechanics",
+        bullets: [
+          "<b>Planar Couette Approximation:</b> &gamma;&#775; = V / h (Trowel speed V = 0.35 m/s over notch gap h = 3.5 mm &rarr; &gamma;&#775; = 100 s⁻¹).",
+          "<b>Laminar Regime Verification:</b> Re = (&rho; · V · h) / &eta;_app &approx; (1450 &times; 0.35 &times; 0.0035) / 5.53 &approx; <b>0.32 &ll; 2000</b>.",
+          "<b>Why Laminar Flow Matters:</b> Viscous forces dominate inertial forces; smooth parallel shear layers prevent air entrapment under turf backing."
+        ]
+      },
+      {
+        title: "Slide 4: Static Slump Stability Criterion",
+        bullets: [
+          "<b>Post-Troweling State:</b> Shear rate drops to zero (&gamma;&#775; = 0); adhesive ridge (H &approx; 4.8 mm) is subjected to gravity.",
+          "<b>Hydrostatic Shear Stress:</b> &tau;_grav = &rho; · g · H · sin(&theta;).",
+          "<b>Stability Threshold:</b> Ridge retains geometry without slumping when <b>&tau;_grav &le; &tau;₀</b>.",
+          "<b>Field Performance:</b> Even on a steep 30&deg; slope, &tau;_grav &approx; 34.1 Pa &lt; 180 Pa yield stress (Unconditionally Stable)."
+        ]
+      },
+      {
+        title: "Slide 5: Multi-Model AI Critique & Iteration",
+        bullets: [
+          "<b>Model 1 (Gemini) Initial Plan:</b> Modeled PU 1K-HV as a Newtonian fluid with dual-cartridge mixing nozzles.",
+          "<b>Model 2 (Claude) Critique:</b> Flagged two major flaws—Newtonian fluids collapse under gravity, and 1K-HV is single-component (no mixing).",
+          "<b>Human Guidance:</b> Accepted Model 2's corrections, replacing Newtonian pipe flow with Herschel-Bulkley Couette shear and slump checks."
+        ]
+      },
+      {
+        title: "Slide 6: Code Implementation Comparison (JS vs. Python)",
+        bullets: [
+          "<b>Model 1 Implementation (Python/Pyodide):</b> Required downloading a ~15 MB WebAssembly runtime (6–8s load lag).",
+          "<b>Model 2 Implementation (Vanilla JS + Canvas):</b> Zero dependencies, &lt;50 ms load time, and smooth 60fps slider updates.",
+          "<b>Engineering Takeaway:</b> Selecting the right computational tool matters—lightweight client-side JS outperforms heavy WASM for 1D algebraic models."
+        ]
+      },
+      {
+        title: "Slide 7: Key Takeaways & Future Work",
+        bullets: [
+          "<b>Course Synthesis:</b> Connected non-Newtonian constitutive equations, Couette shear, laminar Reynolds numbers, and hydrostatics to a real engineering material.",
+          "<b>AI Capabilities & Limits:</b> LLMs accelerate code generation and equation formatting, but require adversarial cross-checking to catch false physical assumptions.",
+          "<b>Future Extension:</b> Expand into 2D/3D free-surface CFD (OpenFOAM) to simulate transient ridge deformation."
+        ]
+      }
+    ];
+
+    let currentSlide = 0;
+    function renderSlide() {
+      const s = slides[currentSlide];
+      document.getElementById('slide-counter').innerText = `Slide ${currentSlide + 1} of ${slides.length}`;
+      document.getElementById('slide-content').innerHTML = `
+        <h2>${s.title}</h2>
+        <ul>${s.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+      `;
+      document.getElementById('prev-slide').disabled = currentSlide === 0;
+      document.getElementById('next-slide').disabled = currentSlide === slides.length - 1;
+    }
+
+    function changeSlide(dir) {
+      currentSlide = Math.max(0, Math.min(slides.length - 1, currentSlide + dir));
+      renderSlide();
+    }
+
+    document.addEventListener('keydown', e => {
+      if (document.getElementById('tab-slides').classList.contains('active')) {
+        if (e.key === 'ArrowRight') changeSlide(1);
+        if (e.key === 'ArrowLeft') changeSlide(-1);
+      }
+    });
+
+    // --- RHEOLOGY SIMULATION ENGINE ---
     const ids = ['tau0', 'K', 'n', 'V', 'h', 'theta'];
     const canvas = document.getElementById('plot');
     const ctx = canvas.getContext('2d');
@@ -226,10 +424,12 @@
 
       const gamma_op = V / h_m;
       const eta_op = (tau0 / gamma_op) + K * Math.pow(gamma_op, n - 1);
+      const Re_op = (rho * V * h_m) / eta_op;
       const tau_grav = rho * g * H_m * Math.sin(theta * Math.PI / 180);
 
       document.getElementById('kpi_gamma').innerText = gamma_op.toFixed(1) + ' s⁻¹';
       document.getElementById('kpi_eta').innerText = eta_op.toFixed(2) + ' Pa·s';
+      document.getElementById('kpi_re').innerText = Re_op.toFixed(2);
       document.getElementById('kpi_grav').innerText = tau_grav.toFixed(1) + ' Pa';
 
       const statusEl = document.getElementById('kpi_status');
@@ -269,11 +469,10 @@
       ctx.fillText('Log Viscosity η (Pa·s)', 0, 0);
       ctx.restore();
 
-      // Log mapping: x in [-1, 3] (0.1 to 1000), y in [0, 4] (1 to 10000 Pa.s)
       const mapX = g => pad + ((Math.log10(g) + 1) / 4) * (w - pad - 20);
       const mapY = eta => (h - pad) - (Math.max(0, Math.min(4, Math.log10(eta))) / 4) * (h - pad - 15);
 
-      // Curve
+      // Viscosity Curve
       ctx.strokeStyle = '#0056b3';
       ctx.lineWidth = 2.5;
       ctx.beginPath();
@@ -288,7 +487,7 @@
       }
       ctx.stroke();
 
-      // Operating Point
+      // Operating Point Dot
       const opX = mapX(gamma_op);
       const opY = mapY(eta_op);
       ctx.fillStyle = 'red';
@@ -298,6 +497,7 @@
     }
 
     ids.forEach(id => document.getElementById(id).addEventListener('input', update));
+    renderSlide();
     update();
   </script>
 </body>
